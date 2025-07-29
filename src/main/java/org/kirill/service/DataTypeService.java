@@ -5,7 +5,6 @@ import org.kirill.model.DataType;
 import java.util.regex.Pattern;
 
 import static org.apache.commons.lang3.StringUtils.isBlank;
-import static org.kirill.model.DataType.*;
 
 public class DataTypeService {
 
@@ -14,21 +13,23 @@ public class DataTypeService {
             Pattern.compile("^[+-]?\\d*\\.\\d+([eE][+-]?\\d+)?$|^[+-]?\\d+[eE][+-]?\\d+$");
 
     public DataType defineType(String value) {
+        DataType result;
+
         if (isBlank(value)) {
-            return null;
+            result = null;
+        } else {
+            String input = value.trim();
+
+            if (isInteger(input)) {
+                result = DataType.INTEGER;
+            } else if (isFloat(input)) {
+                result = DataType.FLOAT;
+            } else {
+                result = DataType.STRING;
+            }
         }
 
-        String input = value.trim();
-
-        if (isInteger(input)) {
-            return INTEGER;
-        }
-
-        if (isFloat(input)) {
-            return FLOAT;
-        }
-
-        return STRING;
+        return result;
     }
 
     private boolean isInteger(String value) {

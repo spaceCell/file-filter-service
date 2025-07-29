@@ -4,8 +4,15 @@ import lombok.extern.slf4j.Slf4j;
 import org.kirill.model.DataType;
 import org.kirill.model.FilterResult;
 
-import java.io.*;
-import java.util.*;
+
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
 
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
 

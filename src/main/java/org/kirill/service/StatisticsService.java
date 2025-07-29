@@ -14,11 +14,15 @@ import static org.apache.commons.collections4.CollectionUtils.isEmpty;
 public class StatisticsService {
 
     public void printStatistics(FilterResult result, boolean shortStats, boolean fullStats) {
-        if (!shortStats && !fullStats) return;
+        if (!shortStats && !fullStats) {
+            return;
+        }
 
         for (DataType type : DataType.values()) {
             List<String> lines = result.getDataByType(type);
-            if (isEmpty(lines)) continue;
+            if (isEmpty(lines)) {
+                continue;
+            }
 
             log.info("\n[{}]", type);
             log.info("Количество: {}", lines.size());
@@ -31,13 +35,17 @@ public class StatisticsService {
                                 .toList();
                         double sum = nums.stream().mapToDouble(Double::doubleValue).sum();
                         double avg = sum / nums.size();
-                        log.info(String.format("Минимальное значение: %.4f, Максимальное значение: %.4f, Сумма: %.4f, Среднее: %.4f",
+                        log.info(String.format("Минимальное значение: %.4f, "
+                                        + "Максимальное значение: %.4f, Сумма: %.4f, Среднее: %.4f",
                                 min(nums), max(nums), sum, avg));
                     }
                     case STRING -> {
                         int minLen = lines.stream().mapToInt(String::length).min().orElse(0);
                         int maxLen = lines.stream().mapToInt(String::length).max().orElse(0);
                         log.info(String.format("Короткая строка: %d символов, Длинная строка: %d символов", minLen, maxLen));
+                    }
+                    default -> {
+                        log.warn("Неизвестный тип данных: {}", type);
                     }
                 }
             }

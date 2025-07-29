@@ -25,7 +25,9 @@ public class FileWriterService {
     public void writeResult(FilterResult result, File outputDir, String prefix, boolean append) {
         for (DataType type : values()) {
             List<String> lines = result.getDataByType(type);
-            if (isEmpty(lines)) continue;
+            if (isEmpty(lines)) {
+                continue;
+            }
 
             String fileName = defaultString(prefix) + getFileNameForType(type);
 

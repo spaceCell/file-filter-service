@@ -56,8 +56,12 @@ public class FilterFileApp implements Runnable {
             fileWriterService.writeResult(result, outputDir, prefix, append);
             statisticsService.printStatistics(result, shortStats, fullStats);
             log.info("Утилита завершена успешно");
-        } catch (Exception e) {
-            log.error("Ошибка в процессе выполнения: {}", e.getMessage(), e);
+        } catch (NumberFormatException e) {
+            log.error("Ошибка преобразования числа: {}", e.getMessage(), e);
+        } catch (IllegalArgumentException e) {
+            log.error("Ошибка аргументов: {}", e.getMessage(), e);
+        } catch (ArithmeticException e) {
+            log.error("Ошибка при вычислении статистики: {}", e.getMessage(), e);
         }
     }
 
