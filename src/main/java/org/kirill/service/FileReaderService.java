@@ -14,38 +14,60 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
-import static org.apache.commons.lang3.StringUtils.isNotBlank;
-
 @Slf4j
 public class FileReaderService {
 
-    private final DataTypeService dataTypeService = new DataTypeService();
+    public FilterResult filterFileByContentType(List<File> files) throws IOException {
 
-    public FilterResult readAndFilterFiles(List<File> files) {
-        Map<DataType, List<String>> resultMap = new EnumMap<>(DataType.class);
+        List<String> lineFromAllFiles = readLineFromMultipleFile(files);
+        Map<DataType, List<String>> lineByType = new EnumMap<>(DataType.class);
 
-        for (DataType type : DataType.values()) {
-            resultMap.put(type, new ArrayList<>());
-        }
-
-        for (File file : files) {
-            log.info("Обработка: {}", file.getName());
-
-            try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
-                String line;
-                while ((line = reader.readLine()) != null) {
-                    if (isNotBlank(line)) {
-                        DataType type = dataTypeService.defineType(line);
-                        if (type != null) {
-                            resultMap.get(type).add(line);
-                        }
-                    }
-                }
-            } catch (IOException e) {
-                log.error("Ошибка чтения файла {}: {}", file.getName(), e.getMessage(), e);
+        for (String line : lineFromAllFiles) {
+            DataType type = DataTypeService.defineDataType(line);
+            if (type != null) {
+                lineByType.computeIfAbsent(type, k -> new ArrayList<>()).add(line);
             }
         }
 
-        return new FilterResult(resultMap);
+        return new FilterResult(lineByType);
     }
+
+    private List<String> readLineFromMultipleFile(List<File> files) throws IOException {
+        List<BufferedReader> readers = new ArrayList<>();
+        List<String> splitLine = new ArrayList<>();
+
+        try {
+            for (File file : files) {
+                readers.add(new BufferedReader(new FileReader(file)));
+            }
+
+            boolean anyFileHasMoreLine = true;
+            while (anyFileHasMoreLine) {
+                anyFileHasMoreLine = false;
+
+                for (BufferedReader reader : readers) {
+                    String line = reader.readLine();
+                    if (line != null) {
+                        splitLine.add(line);
+                        anyFileHasMoreLine = true;
+                    }
+                }
+            }
+        } finally {
+            for (BufferedReader reader : readers) {
+                closeReaderSafely(reader);
+            }
+        }
+
+        return splitLine;
+    }
+
+    private void closeReaderSafely(BufferedReader reader) {
+        try {
+            reader.close();
+        } catch (IOException e) {
+            log.warn("Ошибка при закрытии файла: {}", e.getMessage());
+        }
+    }
+
 }

@@ -8,6 +8,7 @@ import org.kirill.service.StatisticsService;
 import picocli.CommandLine;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.List;
 
 @Slf4j
@@ -52,12 +53,14 @@ public class FilterFileApp implements Runnable {
         log.debug("- Полная статистика: {}", fullStats);
 
         try {
-            FilterResult result = fileReaderService.readAndFilterFiles(inputFiles);
+            FilterResult result = fileReaderService.filterFileByContentType(inputFiles);
             fileWriterService.writeResult(result, outputDir, prefix, append);
             statisticsService.printStatistics(result, shortStats, fullStats);
             log.info("Утилита завершена успешно");
         } catch (NumberFormatException e) {
             log.error("Ошибка преобразования числа: {}", e.getMessage(), e);
+        } catch (IOException e) {
+            log.error("Ошибка чтения или записи файла: {}", e.getMessage(), e);
         } catch (IllegalArgumentException e) {
             log.error("Ошибка аргументов: {}", e.getMessage(), e);
         } catch (ArithmeticException e) {

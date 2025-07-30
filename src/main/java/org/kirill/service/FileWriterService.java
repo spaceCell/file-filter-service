@@ -18,9 +18,9 @@ import static org.kirill.model.DataType.values;
 @Slf4j
 public class FileWriterService {
 
-    private static final String INTEGERS_TXT = "integers.txt";
-    private static final String FLOATS_TXT = "floats.txt";
-    private static final String STRINGS_TXT = "strings.txt";
+    private static final String INTEGER_FILE_NAME = "integers.txt";
+    private static final String FLOAT_FILE_NAME = "floats.txt";
+    private static final String STRING_FILE_NAME = "strings.txt";
 
     public void writeResult(FilterResult result, File outputDir, String prefix, boolean append) {
         for (DataType type : values()) {
@@ -45,9 +45,9 @@ public class FileWriterService {
 
     private String getFileNameForType(DataType type) {
         return switch (type) {
-            case INTEGER -> INTEGERS_TXT;
-            case FLOAT -> FLOATS_TXT;
-            case STRING -> STRINGS_TXT;
+            case INTEGER -> INTEGER_FILE_NAME;
+            case FLOAT -> FLOAT_FILE_NAME;
+            case STRING -> STRING_FILE_NAME;
         };
     }
 

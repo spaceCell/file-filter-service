@@ -12,7 +12,7 @@ public class DataTypeService {
     private static final Pattern FLOAT_PATTERN =
             Pattern.compile("^[+-]?\\d*\\.\\d+([eE][+-]?\\d+)?$|^[+-]?\\d+[eE][+-]?\\d+$");
 
-    public DataType defineType(String value) {
+    public static DataType defineDataType(String value) {
         DataType result;
 
         if (isBlank(value)) {
@@ -32,7 +32,7 @@ public class DataTypeService {
         return result;
     }
 
-    private boolean isInteger(String value) {
+    private static boolean isInteger(String value) {
         if (!INTEGER_PATTERN.matcher(value).matches()) {
             return false;
         }
@@ -45,7 +45,7 @@ public class DataTypeService {
         }
     }
 
-    private boolean isFloat(String value) {
+    private static boolean isFloat(String value) {
         if (!FLOAT_PATTERN.matcher(value).matches()) {
             return false;
         }
