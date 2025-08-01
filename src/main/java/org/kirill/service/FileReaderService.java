@@ -1,9 +1,10 @@
 package org.kirill.service;
 
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.kirill.model.DataType;
 import org.kirill.model.FilterResult;
-
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -15,7 +16,11 @@ import java.util.List;
 import java.util.Map;
 
 @Slf4j
+@NoArgsConstructor
+@AllArgsConstructor
 public class FileReaderService {
+
+    private DataTypeService dataTypeService = new DataTypeService();
 
     public FilterResult filterFileByContentType(List<File> files) throws IOException {
 
@@ -23,7 +28,7 @@ public class FileReaderService {
         Map<DataType, List<String>> lineByType = new EnumMap<>(DataType.class);
 
         for (String line : lineFromAllFiles) {
-            DataType type = DataTypeService.defineDataType(line);
+            DataType type = dataTypeService.defineDataType(line);
             if (type != null) {
                 lineByType.computeIfAbsent(type, k -> new ArrayList<>()).add(line);
             }
